@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-SOP Document</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #FCE4EC;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #FFFFFF;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(136, 14, 79, 0.15);
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+    }
+    h1 { color: #880E4F; margin: 0 0 0.5rem; font-size: 1.5rem; }
+    p { color: #555; margin-bottom: 1.5rem; word-break: break-word; }
+    .btn {
+      display: block;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .btn-view { background: #D81B60; color: #FFFFFF; }
+    .btn-download { background: #FCE4EC; color: #880E4F; border: 2px solid #D81B60; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Q-SOP</h1>
+    <p id="docName">Loading document...</p>
+    <a id="viewBtn" class="btn btn-view" href="#">View PDF</a>
+    <a id="downloadBtn" class="btn btn-download" href="#">Download PDF</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const fileId = params.get("id");
+    const docName = params.get("name") || "SOP Document";
+
+    document.getElementById("docName").textContent = docName;
+    if (fileId) {
+      document.getElementById("viewBtn").href = `https://drive.google.com/file/d/${fileId}/view`;
+      document.getElementById("downloadBtn").href = `https://drive.google.com/uc?export=download&id=${fileId}`;
+    }
+  </script>
+</body>
+</html>
